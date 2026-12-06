@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>افتحي ي بيسو يروح قلبي 🩷</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #4a1530, #1f0814 80%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* خلفية القلوب المتحركة */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 20px;
+            animation: floatUp linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.8) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-110vh) scale(1.3) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* الحاوية الأساسية */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px 15px 50px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* الكروت والستايل العام */
+        .card {
+            background: rgba(45, 12, 28, 0.75);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 105, 180, 0.35);
+            border-radius: 22px;
+            padding: 25px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* شاشة الباسورد */
+        #login-screen {
+            text-align: center;
+        }
+
+        .main-heart {
+            font-size: 55px;
+            animation: pulse 1.5s infinite;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        h1 {
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(255, 77, 148, 0.5);
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #f3c6d8;
+            margin-bottom: 20px;
+        }
+
+        input[type="password"], input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 105, 180, 0.4);
+            background: rgba(20, 5, 12, 0.8);
+            color: #fff;
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 15px;
+            outline: none;
+            direction: ltr;
+        }
+
+        input:focus {
+            border-color: #ff4d94;
+            box-shadow: 0 0 12px rgba(255, 77, 148, 0.4);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(45deg, #ff3385, #ff66a3);
+            color: white;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 51, 133, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .error-msg {
+            color: #ff6b81;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* إخفاء الصفحات */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* صورة بينك متحركة في بداية الصفحة الأولى */
+        .pink-banner {
+            text-align: center;
+            padding: 25px 15px;
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.28), rgba(255, 20, 147, 0.16));
+            border-radius: 20px;
+            border: 1px solid rgba(255, 182, 193, 0.55);
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.22);
+        }
+
+        .pink-banner img {
+            width: 145px;
+            height: 145px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #ff85b3;
+            box-shadow: 0 0 25px rgba(255, 105, 180, 0.85);
+            animation: floatImage 3s ease-in-out infinite;
+        }
+
+        @keyframes floatImage {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-10px) scale(1.03); }
+        }
+
+        /* العداد */
+        .counter-title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffb3d1;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .time-box {
+            background: rgba(255, 51, 133, 0.15);
+            border: 1px solid rgba(255, 105, 180, 0.3);
+            border-radius: 14px;
+            padding: 10px 5px;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 20px;
+            font-weight: 800;
+            color: #ff66a3;
+        }
+
+        .time-box small {
+            font-size: 12px;
+            color: #f3c6d8;
+        }
+
+        /* الحاجات اللي بيسو بتحبها */
+        .section-title {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: #ff85b3;
+            margin-bottom: 15px;
+        }
+
+        .info-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-right: 4px solid #ff4d94;
+            padding: 12px 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .info-item strong {
+            color: #ffb3d1;
+        }
+
+        .color-dots {
+            display: inline-flex;
+            gap: 6px;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            display: inline-block;
+            border: 1px solid #fff;
+        }
+
+        /* بطاقات الكلام الحلو */
+        .love-box {
+            background: rgba(65, 18, 40, 0.65);
+            border: 1px solid rgba(255, 105, 180, 0.25);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 15px;
+            line-height: 1.85;
+            font-size: 15px;
+            color: #ffe6f0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .love-box p {
+            margin-bottom: 10px;
+        }
+
+        .love-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* معرض الصور الأربعة */
+        .photos-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .photo-frame {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid #ff66a3;
+            aspect-ratio: 1 / 1;
+            box-shadow: 0 5px 15px rgba(255, 51, 133, 0.3);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .photo-frame img:hover {
+            transform: scale(1.05);
+        }
+
+        /* الوعد الأخير */
+        .promise-card {
+            background: linear-gradient(145deg, rgba(255, 51, 133, 0.2), rgba(45, 12, 28, 0.9));
+            border: 1px solid #ff66a3;
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            line-height: 1.9;
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- خلفية القلوب المتحركة -->
+    <div class="hearts-container" id="hearts-container"></div>
+
+    <!-- عنصر الأغنية: ملف song.mp3 داخل نفس الفولدر -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+
+        <!-- 1. شاشة الباسورد -->
+        <div id="login-screen" class="card">
+            <div class="main-heart">🩷</div>
+            <h1>افتحي ي بيسو يروح قلبي</h1>
+            <p class="subtitle">اكتبي كلمة السر عشان تفتحي عالمنا</p>
+            <input type="password" id="password-input" placeholder="...Password">
+            <button class="btn" onclick="checkPassword()">🩷 Unlock 🩷</button>
+            <p class="error-msg" id="error-msg">كلمة السر غلط يروحي، جربي تاني 🥺</p>
+        </div>
+
+        <!-- 2. الصفحة الأولى (الصورة البينك + العداد + الحاجات اللي بتحبها) -->
+        <div id="page-1" class="page">
+
+            <!-- صورة متحركة لونها بينك وقلوب -->
+            <div class="pink-banner">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG56bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/26BRv0ThflsHCqDrG/giphy.gif" alt="قلوب بينك">
+                <h2 style="margin-top: 12px; color: #ffb3d1; font-size: 20px;">نورتي دنيتي كلها يا بيسو 🩷✨</h2>
+            </div>
+
+            <!-- العداد -->
+            <div class="card">
+                <div class="counter-title">أحلى يوم في حياتي اللي عرفتك فيه 💖<br><small style="font-size: 13px; color: #fff;">(منذ 29/08/2026)</small></div>
+                <div class="counter-grid">
+                    <div class="time-box">
+                        <span id="days">0</span>
+                        <small>يوم</small>
+                    </div>
+                    <div class="time-box">
+                        <span id="hours">0</span>
+                        <small>ساعة</small>
+                    </div>
+                    <div class="time-box">
+                        <span id="minutes">0</span>
+                        <small>دقيقة</small>
+                    </div>
+                    <div class="time-box">
+                        <span id="seconds">0</span>
+                        <small>ثانية</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الحاجات اللي بيسو بتحبها -->
+            <div class="card">
+                <div class="section-title">حاجات تخص أميرتي بيسو 👑🩷</div>
+
+                <div class="info-item">
+                    <strong>أكتر ألوان بتحبها:</strong> الأسود، الأبيض، البرجاندي، والبينك
+                    <div class="color-dots">
+                        <span class="dot" style="background: #000;"></span>
+                        <span class="dot" style="background: #fff;"></span>
+                        <span class="dot" style="background: #800020;"></span>
+                        <span class="dot" style="background: #ff69b4;"></span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <strong>فصلها المفضل:</strong> الشتا ❄️☔
+                </div>
+
+                <div class="info-item">
+                    <strong>يوم عيد ميلادها:</strong> 1 / 8 / 2012 🎂🎈
+                </div>
+
+                <div class="info-item">
+                    <strong>اليوم اللي كلمتها فيه:</strong> 29 / 8 / 2026 💑🩷
+                </div>
+            </div>
+
+            <button class="btn" onclick="goToPage(2)">كملي يروحي 🩷✨</button>
+        </div>
+
+        <!-- 3. الصفحة الثانية (الرسائل الطويلة منظمة) -->
+        <div id="page-2" class="page">
+            <div class="card">
+                <div class="section-title">كلام من قلبي ليكي يا بيسو 💌</div>
+
+                <div class="love-box">
+                    <p>أنتِ مش بس حبيبتي، أنتِ أكتر حاجة حلوة حصلتلي، وأكتر نعمة بشكر ربنا عليها كل يوم من يوم ما عرفتك في ٢٩ أغسطس.</p>
+                    <p>وجودك في حياتي بيخلي للأيام طعم تاني، حتى الأيام العادية أو الصعبة بتبقى أهون وأجمل طول ما أنتِ جنبي وحاسة بيا.</p>
+                    <p>بحب تفاصيلك الصغيرة قبل الكبيرة، بحب ضحكتك اللي بتشيل أي هم، وبحب صوتك اللي بيديني راحة وأمان مش بلاقيهم في أي مكان تاني.</p>
+                    <p>من ساعة ما دخلتي حياتي وأنا حاسس إن الدنيا نورت، بقيت أستنى كلامك، وأفرح بأبسط حاجة منك، وأحس إن ليا سند حقيقي اسمه بيسو.</p>
+                    <p>أنتِ الحتة الحلوة في يومي، والسبب اللي بيخليني أبتسم وأنا مش واخد بالي.</p>
+                </div>
+
+                <div class="love-box">
+                    <p>ولو سألوني إيه أكتر حاجة بتمناها تفضل معايا العمر كله، هقولهم من غير تفكير: أنتِ وقلبك وضحكتك.</p>
+                    <p>حبك مش مجرد كلمة بتتقال، ده إحساس ساكن جوايا، بيكبر كل يوم مع كل لحظة بنعديها سوا، وكل ذكرى حلوة بتتكتب بينا.</p>
+                    <p>نفسي دايمًا أكون السبب في فرحتك، ودايمًا أكون أول حد يطمنك ويهون عليكي لو الدنيا ضغطتك في يوم.</p>
+                    <p>مهما كبرت الأيام ومهما اتغيرت الظروف، مكانتك جوايا ثابتة ومحدش يقدر ييجي مكانك ولا يقرب من اللي ليكي جوايا.</p>
+                    <p>أحيانًا بحتاج أقولك إنك غالية أوي، وإن وجودك في حياتي فرق معايا أكتر مما تتخيلي.</p>
+                </div>
+
+                <div class="love-box">
+                    <p>بيسو.. أنتِ أجمل صدفة وأحلى واقع عشته.</p>
+                    <p>كل يوم بيعدي وأنتِ معايا بيزيد حبك جوايا أكتر من اللي قبله.</p>
+                    <p>ربنا يخليكي ليا ويديمك نعمة كبيرة في حياتي، وجودك جنبي بيكفيني عن الدنيا كلها.</p>
+                    <p>بحبك قد كل حاجة حلوة، وقد كل لحظة حلوة عشناها وهنعيشها سوا.</p>
+                </div>
+
+                <div class="love-box">
+                    <p>عايز أقولك إنك مش مجرد بنت بحبها، إنتي الحياة اللي اتمنيتها من سنين ❤️ إنتي الحلم اللي صحيت عليه ولقيته قدامي 🤍 إنتي الأمان اللي قلبي ارتاح فيه والدفا اللي حاسس بيه ✨ إنتي أجمل من كل الكلام اللي بيتقال، وأحن من كل حضن اتخيلته 🥰</p>
+                    <p>إنتي مش بس حبيبتي، إنتي دنيتي، إنتي أخت روحي، إنتي ملاكي اللي ربنا بعتهولي من أول ما عرفتك 👼🏻💖 وأنا مش زي زمان، كل حاجة بقت ليها طعم تاني، الضحكة بقت من القلب والدنيا بقت فيها أمل ☀️ بقيت بصحى وأنا مبسوط عشان إنتي في حياتي، بقيت بحب اليوم اللي بيعدي وإنتي فيه 🌸 بقيت بضحك على حاجات بسيطة لأن وجودك بيكفيني، بقيت بدعي من قلبي إنك تفضلي معايا العمر كله 🙏🏻❤️</p>
+                </div>
+
+                <div class="love-box">
+                    <p>إنتي اللي غيرتيني للأحسن، إنتي اللي خلتيني أعرف يعني إيه حب حقيقي 💞 إنتي النور اللي دخل قلبي ومفارقنيش، لما بشوفك بضحك من غير ما أحس، لما بسمع صوتك بتهدى كل حاجة جوايا 🕊️ لما بتبعتيلي مسدج قلبي بيرقص، لما بتقوليلي وحشتني بحس إني أسعد إنسان 😍💓</p>
+                    <p>إنتي كل حاجة حلوة حصلتلي، إنتي اللي بخاف عليها من الهوا، إنتي اللي بحس إني مش عايز منها غير رضاها 🫶🏻 أنا بحب كل تفاصيلك، بحب صوتك، بحب ضحكتك، بحب عصبيتك، بحب طريقتك وإنتي بتزعلي وبتصالحيني بعدها زي الأطفال 🧸💕 بحب خوفك عليّا، وبحب طيبة قلبك، بحب عيونك وبحب خوفك عليّا واهتمامك بيا 👀❤️</p>
+                </div>
+
+                <div class="love-box">
+                    <p>إنتي سبب ضحكتي، إنتي سندي في الوجع، إنتي كتفي وقت تعبي، إنتي قلبي اللي بيدق عشانك كل ثانية 💓 إنتي بتملي حياتي فرحة وضحكة حقيقية من القلب 🎉 إنتي ملاك نزل عشاني، إنتي هدية ربنا ليا 🎁🤍 أنا كل يوم بدعي إنك تفضلي ليا، كل يوم بشكر ربنا إنك في حياتي، كل يوم بحبك أكتر، كل ثانية بتمر وإنتي فيها بتكون أغلى من اللي قبلها ✨💖</p>
+                    <p>إنتي بتمثليلي حاجات كتير مبتكفيش عنها غير في كتب، إنتي معجزة حقيقية، وجودك شفاء لقلبي، وإنتي روحي اللي سكنت جوايا 🌹 نظرتك لما بتبصيلي كأنها أهم حاجة في حياتك، بحب خوفك عليّا واهتمامك بيا، إنتي الشخص اللي بدعي يفضل معايا للآخر ❤️‍🔥 ده إنتي اللي نفسي أعيش معاكي كل لحظة، إنتي اللي بستنى أسمع صوتك كل يوم وكأنها أول مرة 🎧💕</p>
+                </div>
+
+                <div class="love-box" style="text-align: center;">
+                    <p>إنتي الحب اللي مستحيل يتكرر، إنتي حبيبتي اللي بحبها من غير سبب، إنتي اللي لو الدنيا كلها اتغيرت هتفضلي ثابتة جوا قلبي 🌍❤️ إنتي اللي وجودك بيهون عليّا كل حاجة، إنتي اللي بفتكرها أول ما أصحى وآخر ما أنام 🌙☀️ إنتي أجدع وأحن قلب وأطيب قلب، إنتي روحي وسر سعادتي وسبب ضحكتي 😄💖</p>
+                    <p>لو عشت ألف سنة مش هيكفيني، إنتي أجمل من كل الوصف، إنتي أجمل كل الكلمات، إنتي دنيتي اللي بحمد ربنا عليها كل لحظة 🤍🙏🏻 بحبك وهفضل أحبك وهفضل أحميكي، بحبك وهفضل أدعي ربنا يجمعني بيكي على طول، بحبك وهفضل أكتب عنك لحد آخر نفس فيا ✍️❤️</p>
+                    <p style="font-size: 18px; font-weight: bold; color: #ff85b3; margin-top: 10px;">
+                        بحبك يا كل حاجة حلوة حصلتلي 🥹💞<br>
+                        بحبك يا نور عيني ❤️❤️❤️❤️❤️<br>
+                        🌍🌍🌍🌍🌍
+                    </p>
+                </div>
+            </div>
+
+            <button class="btn" onclick="goToPage(3)">كملي يروحي 💍🩷</button>
+        </div>
+
+        <!-- 4. الصفحة الثالثة (الـ 4 صور + الوعد) -->
+        <div id="page-3" class="page">
+            <div class="card">
+                <div class="section-title">أجمل ذكرياتنا وصورك 📸🩷</div>
+
+                <div class="photos-grid">
+                    <div class="photo-frame">
+                        <img src="1.jpg" alt="صورة 1">
+                    </div>
+                    <div class="photo-frame">
+                        <img src="2.jpg" alt="صورة 2">
+                    </div>
+                    <div class="photo-frame">
+                        <img src="3.jpg" alt="صورة 3">
+                    </div>
+                    <div class="photo-frame">
+                        <img src="4.jpg" alt="صورة 4">
+                    </div>
+                </div>
+
+                <div class="section-title">وعدي ليكي للأبد 💍✨</div>
+                <div class="promise-card">
+                    أوعدك وعد لحد ما أموت عمري ما هتغير عليكي ولا هزعلك وهحطك في عيوني وهحبك أكتر من الأول ومش هزعلك ودايمًا هخليكي مبسوطة.. ربنا يخليكي ليا يا أغلى من عيوني ❤💗
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. توليد القلوب المتحركة في الخلفية
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const hearts = ['🩷', '💖', '💕', '✨', '💗', '🤍'];
+
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                container.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 8000);
+            }, 350);
+        }
+        createHearts();
+
+        // 2. التحقق من الباسورد وتشغيل الأغنية
+        function checkPassword() {
+            const input = document.getElementById('password-input').value.trim();
+            const errorMsg = document.getElementById('error-msg');
+            const music = document.getElementById('bg-music');
+
+            if (input === 'love Bisso 2982026') {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('page-1').classList.add('active');
+                window.scrollTo(0, 0);
+
+                // تشغيل الأغنية
+                music.play().catch(e => console.log("المتصفح منع التشغيل التلقائي:", e));
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        // السماح بفتح الباسورد بزر Enter في الكيبورد
+        document.getElementById('password-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        // 3. التنقل بين الصفحات
+        function goToPage(pageNumber) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('page-' + pageNumber).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 4. العداد من يوم 29 أغسطس 2026
+        const startDate = new Date('2026-08-29T00:00:00').getTime();
+
+        function updateCounter() {
+            const now = new Date().getTime();
+            const diff = now - startDate;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('days').innerText = days;
+                document.getElementById('hours').innerText = hours;
+                document.getElementById('minutes').innerText = minutes;
+                document.getElementById('seconds').innerText = seconds;
+            }
+        }
+        setInterval(updateCounter, 1000);
+        updateCounter();
+    </script>
+</body>
+</html>
